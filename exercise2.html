@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 2 - Saisie de nombre</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f6f8;
+    }
+    input[type="number"] {
+      width: 200px;
+      padding: 8px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2a6fdb;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Entrez un nombre</h2>
+
+  <label for="nombre">Nombre :</label><br>
+  <input type="number" id="nombre" placeholder="Ex : 42" />
+  <button onclick="afficherNombre()">Valider</button>
+
+  <p id="result"></p>
+
+  <script>
+    function afficherNombre() {
+      const valeur = document.getElementById("nombre").value;
+      const result = document.getElementById("result");
+
+      if (valeur === "") {
+        result.textContent = "Veuillez entrer un nombre.";
+        result.style.color = "red";
+      } else {
+        result.textContent = "Vous avez saisi : " + valeur;
+        result.style.color = "#2a6fdb";
+      }
+    }
+  </script>
+
+</body>
+</html>

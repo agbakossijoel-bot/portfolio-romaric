@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 3 - Analyse de date</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f6f8;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 8px;
+      font-size: 16px;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #2a6fdb;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Analyse de date</h2>
+
+  <label for="dateInput">Entrez une date (JJ-MM-AAAA) :</label><br>
+  <input type="text" id="dateInput" placeholder="Ex : 31-08-2025" />
+  <button onclick="analyserDate()">Analyser</button>
+
+  <p class="result" id="jourResultat"></p>
+  <p class="result" id="moisResultat"></p>
+  <p class="result" id="anneeResultat"></p>
+  <p class="result" id="differenceResultat"></p>
+
+  <script>
+    function analyserDate() {
+      const saisie = document.getElementById("dateInput").value.trim();
+      const [jour, mois, annee] = saisie.split("-").map(Number);
+
+      if (!jour || !mois || !annee || mois < 1 || mois > 12 || jour < 1 || jour > 31) {
+        document.getElementById("jourResultat").textContent = "Format invalide. Utilisez JJ-MM-AAAA.";
+        document.getElementById("moisResultat").textContent = "";
+        document.getElementById("anneeResultat").textContent = "";
+        document.getElementById("differenceResultat").textContent = "";
+        return;
+      }
+
+      const dateSaisie = new Date(annee, mois - 1, jour); // mois - 1 car JS commence à 0
+      const aujourdHui = new Date();
+
+      // Affichage des composants
+      document.getElementById("jourResultat").textContent = "Jour : " + dateSaisie.getDate();
+      document.getElementById("moisResultat").textContent = "Mois : " + (dateSaisie.getMonth() + 1);
+      document.getElementById("anneeResultat").textContent = "Année : " + dateSaisie.getFullYear();
+
+      // Calcul de la différence en jours
+      const diffMs = aujourdHui - dateSaisie;
+      const diffJours = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      document.getElementById("differenceResultat").textContent =
+        "Différence avec aujourd'hui : " + diffJours + " jour(s)";
+    }
+  </script>
+
+</body>
+</html>

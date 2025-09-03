@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 1 - Analyse de chaîne</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f6f8;
+    }
+    input[type="text"] {
+      width: 300px;
+      padding: 8px;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2a6fdb;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Analyse de chaîne de caractères</h2>
+
+  <label for="chaine">Entrez une chaîne :</label><br>
+  <input type="text" id="chaine" placeholder="Tapez ici..." oninput="analyserChaine()" />
+
+  <p class="result" id="longueurResultat"></p>
+  <p class="result" id="sousChaineResultat"></p>
+
+  <script>
+    function analyserChaine() {
+      const input = document.getElementById("chaine").value;
+      const longueur = input.length;
+      const sousChaine = input.substring(0, 3); // extrait les 3 premiers caractères
+
+      document.getElementById("longueurResultat").textContent = "Longueur : " + longueur;
+      document.getElementById("sousChaineResultat").textContent = "3 premiers caractères : " + sousChaine;
+    }
+  </script>
+
+</body>
+</html>

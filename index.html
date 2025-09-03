@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romaric AYABA - Développeur Web</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #181111;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 20px 40px;
+    }
+
+    .identity {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .identity .nom {
+      color: white;
+    }
+
+    .identity .prenom {
+      color: turquoise;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: turquoise;
+    }
+
+    /* Section Accueil */
+    .hero {
+      background-color: #ffffff;
+      color: #000;
+      padding: 100px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text .prenom {
+      color: turquoise;
+    }
+
+    .hero-text p {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      font-size: 20px;
+      padding: 16px 32px;
+      background-color: turquoise;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #00cccc;
+    }
+
+    .hero-image {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Sections générales */
+    section {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+  /* Section À propos */
+#apropos {
+  background-color: #f0f0f0; /* fond gris clair */
+  color: #000; /* texte noir */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 40px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+#apropos .texte {
+  flex: 1;
+  max-width: 600px;
+}
+
+#apropos h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+#apropos p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #000;
+}
+
+#apropos .cta-button {
+  margin-top: 30px;
+  font-size: 18px;
+  padding: 14px 28px;
+  background-color: turquoise;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+#apropos .cta-button:hover {
+  background-color: #00cccc;
+}
+
+#apropos .image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+#apropos .image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  border: 4px solid turquoise;
+}
+
+
+
+  /* Mes Projets */
+.projets {
+  background-color: #ffffff;
+  color: black;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.projets h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: turquoise;
+}
+
+.projets .grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.projets .card {
+  background: #f0f0f0;
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.projets .card:hover {
+  transform: translateY(-5px);
+}
+
+.projets .card p {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.projets .tags {
+  font-size: 14px;
+  color: turquoise;
+  margin-bottom: 20px;
+}
+
+.projets .cta-button {
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: turquoise;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.projets .cta-button:hover {
+  background-color: #00cccc;
+}
+
+
+/* Mes Compétences */
+.competences {
+  background-color: #f0f0f0;
+  color: black;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.competences h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: turquoise;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.skills-box {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 320px;
+}
+
+.skills-box h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: turquoise;
+  text-align: center;
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  background-color: #ddd;
+  border-radius: 20px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: turquoise;
+  border-radius: 20px;
+}
+
+/* Niveau de compétence */
+.progress.medium {
+  width: 60%;
+}
+
+.progress.high {
+  width: 80%;
+}
+
+.progress.very-high {
+  width: 95%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skills-box {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+
+  /* Section Contact */
+.contact {
+  background-color: #181111;
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: turquoise;
+}
+
+.contact p {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.contact form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: white; /* ← ici */
+  color: black;
+}
+
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+  color: #888;
+}
+
+
+.contact button {
+  background-color: turquoise;
+  color: black;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact button:hover {
+  background-color: #00cccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact form {
+    width: 100%;
+    padding: 0 20px;
+  }
+}
+
+
+   /* Footer */
+.footer {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+
+.footer a {
+  color: turquoise;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-left,
+.footer-right {
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-image {
+        max-width: 100%;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #apropos {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #apropos .texte {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="identity">
+      <span class="nom">AYABA</span> <span class="prenom">Romaric</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section Accueil -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Je suis <span class="prenom">Romaric</span>,</h1>
+      <p>Développeur en devenir passionné par le <strong>web</strong> et le <strong>design</strong> !</p>
+      <a href="#projets" class="cta-button">Voir mes projets</a>
+    </div>
+    <div class="hero-image">
+      <img src="photo developpeur.png" alt="Développeur en action" />
+    </div>
+  </section>
+
+  <!-- À propos -->
+ 
+<section id="apropos">
+  <div class="texte">
+    
+    <h2 style="color: #00cccc;">À propos</h2>
+    <p>
+      Je m'appelle <strong style="color: #00cccc;">Romaric AYABA</strong>, passionné par la création de sites web modernes et interactifs.<br><br>
+      Je suis actuellement étudiant en développement web, et je cherche à améliorer mes compétences en <strong>JavaScript</strong>, <strong>HTML</strong> et <strong>CSS</strong>.<br><br>
+      J’adore transformer mes idées en projets concrets et expérimenter avec les nouvelles technologies.
+    </p>
+<a href="cv-romaric.pdf" download="Romaric_AYABA_CV.pdf" class="cta-button">Télécharger mon CV</a>
+
+
+  </div>
+  <div class="image">
+    <img src="photo romaric.jpg" alt="Romaric en développement" />
+  </div>
+</section>
+
+<!-- Mes Projets -->
+<section id="projets" class="projets">
+  <h2>Mes Projets</h2>
+  <div class="grid">
+    <div class="card">
+      <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM.</p>
+      <div class="tags">#html #css #js</div>
+      <a href="exercise1.html" class="cta-button">Voir</a>
+    </div>
+    <div class="card">
+      <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM.</p>
+      <div class="tags">#html #css #js</div>
+      <a href="exercise2.html" class="cta-button">Voir</a>
+    </div>
+    <div class="card">
+      <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM.</p>
+      <div class="tags">#html #css #js</div>
+      <a href="exercise3.html" class="cta-button">Voir</a>
+    </div>
+  </div>
+</section>
+
+<!-- Mes Compétences -->
+<section id="competences" class="competences">
+  <h2>Mes Compétences</h2>
+  <div class="skills-container">
+    <!-- Soft Skills -->
+    <div class="skills-box">
+      <h3>Soft Skills</h3>
+      <div class="skill">
+        <label>Gestion de projet</label>
+        <div class="progress-bar"><div class="progress medium"></div></div>
+      </div>
+      <div class="skill">
+        <label>Résolution de problème</label>
+        <div class="progress-bar"><div class="progress high"></div></div>
+      </div>
+      <div class="skill">
+        <label>Adaptabilité</label>
+        <div class="progress-bar"><div class="progress very-high"></div></div>
+      </div>
+    </div>
+
+    <!-- Hard Skills -->
+    <div class="skills-box">
+      <h3>Hard Skills</h3>
+      <div class="skill">
+        <label>HTML</label>
+        <div class="progress-bar"><div class="progress high"></div></div>
+      </div>
+      <div class="skill">
+        <label>CSS</label>
+        <div class="progress-bar"><div class="progress medium"></div></div>
+      </div>
+      <div class="skill">
+        <label>JavaScript</label>
+        <div class="progress-bar"><div class="progress high"></div></div>
+      </div>
+      <div class="skill">
+        <label>VS Code</label>
+        <div class="progress-bar"><div class="progress very-high"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Contact -->
+<!-- Section Contact -->
+<section id="contact" class="contact">
+  <h2>Vous avez un projet en tête ?</h2>
+  <p>N'hésitez pas à me contacter</p>
+  <form>
+    <input type="text" placeholder="Votre prénom (ex: John)" required />
+    <input type="text" placeholder="Votre nom (ex: Fernando)" required />
+    <input type="text" placeholder="Votre sujet (ex: Développement d'un site vitrine)" required />
+    <textarea placeholder="Écrivez votre message ici !" rows="5" required></textarea>
+    <button type="submit">Envoyer</button>
+  </form>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">
+    Designed by <strong style="color: #00cccc;">Romaric</strong> with HTML CSS JS
+  </div>
+  <div class="footer-right">
+    Tous droits réservés © 2025
+  </div>
+</footer>
+ 
+</body>
+</html>
